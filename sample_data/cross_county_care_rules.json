@@ -1,0 +1,471 @@
+{
+  "seed": {
+    "command": "load-baseline",
+    "expected": 0,
+    "reason": "导入当前在用台账",
+    "operations": {
+      "claim_terms": [
+        {
+          "ref": "desk-phrase",
+          "form": "报销",
+          "expansions": [
+            "照护支出"
+          ],
+          "scope": "desk",
+          "priority": 4,
+          "starts": 19700
+        },
+        {
+          "ref": "regional-phrase",
+          "form": "报销",
+          "expansions": [
+            "care-reimbursement"
+          ],
+          "scope": "global",
+          "starts": 19720
+        }
+      ],
+      "reimbursement_notes": [
+        {
+          "ref": "replacement-a",
+          "label": "甲县夜护费用报销说明",
+          "group": "north",
+          "field": "甲县 夜间照护 报销需要提交分时服务单。照护支出 审核以费用发生日的政策文本为准。",
+          "keywords": [
+            "照护支出",
+            "异地经办",
+            "care-reimbursement"
+          ],
+          "location_code": "focus-a",
+          "starts": 19700,
+          "ends": 20240,
+          "quality": 0.86,
+          "counties": [
+            "county-e"
+          ],
+          "access_class": "county-desk",
+          "benefit_family": "first-family",
+          "effective_at": 19988,
+          "benefit_version": "edition-101",
+          "covered_nights": 2.0,
+          "refund_wait": 7.0,
+          "receipts_recent": 2.0,
+          "supported_counties": 2.0,
+          "service_distance": 45.0,
+          "receipt_days": 12.0,
+          "eligible_minutes": 25.0,
+          "intake_nights": 2.0,
+          "privacy_depth": 3.0,
+          "external_receipts": 3.0,
+          "signature_delta": 4.0,
+          "transition_days": 10.0,
+          "reimbursement_floor": 24.0,
+          "form_revision_gap": 7.0,
+          "approved_nights": 1.0,
+          "evidence_lines": 2.0,
+          "reference_stability": 60.0,
+          "exemption_count": 2.0,
+          "proof_age": 12.0
+        },
+        {
+          "ref": "replacement-b",
+          "label": "乙县跨区申报须知",
+          "group": "south",
+          "field": "甲县 报销 可提交跨区机构结算凭证；夜间照护 记录将由经办点核对。",
+          "keywords": [
+            "照护支出",
+            "异地经办"
+          ],
+          "location_code": "focus-b",
+          "starts": 19700,
+          "ends": null,
+          "quality": 0.76,
+          "counties": [
+            "county-e"
+          ],
+          "access_class": "county-desk",
+          "benefit_family": "second-family",
+          "effective_at": 19982,
+          "benefit_version": "edition-102",
+          "covered_nights": 3.0,
+          "refund_wait": 6.0,
+          "receipts_recent": 2.0,
+          "supported_counties": 2.0,
+          "service_distance": 38.75,
+          "receipt_days": 10.0,
+          "eligible_minutes": 29.0,
+          "intake_nights": 2.0,
+          "privacy_depth": 4.0,
+          "external_receipts": 2.0,
+          "signature_delta": 3.0,
+          "transition_days": 8.0,
+          "reimbursement_floor": 28.5,
+          "form_revision_gap": 6.0,
+          "approved_nights": 2.0,
+          "evidence_lines": 2.0,
+          "reference_stability": 66.0,
+          "exemption_count": 2.0,
+          "proof_age": 10.0
+        },
+        {
+          "ref": "replacement-c",
+          "label": "旧版夜护费用附录",
+          "group": "north",
+          "field": "甲县 夜间照护 报销需要提交分时服务单。照护支出 审核以费用发生日的政策文本为准。",
+          "keywords": [
+            "照护支出",
+            "异地经办"
+          ],
+          "location_code": "focus-a",
+          "starts": 19700,
+          "ends": null,
+          "quality": 0.59,
+          "counties": [
+            "other"
+          ],
+          "access_class": "partner-only",
+          "benefit_family": "first-family",
+          "effective_at": 19968,
+          "benefit_version": "edition-103",
+          "covered_nights": 1.0,
+          "refund_wait": 8.0,
+          "receipts_recent": 2.0,
+          "supported_counties": 2.0,
+          "service_distance": 51.25,
+          "receipt_days": 14.0,
+          "eligible_minutes": 21.0,
+          "intake_nights": 2.0,
+          "privacy_depth": 2.0,
+          "external_receipts": 4.0,
+          "signature_delta": 5.0,
+          "transition_days": 12.0,
+          "reimbursement_floor": 19.5,
+          "form_revision_gap": 8.0,
+          "approved_nights": 0.0,
+          "evidence_lines": 2.0,
+          "reference_stability": 54.0,
+          "exemption_count": 2.0,
+          "proof_age": 14.0
+        },
+        {
+          "ref": "replacement-d",
+          "label": "下期费用通知",
+          "group": "south",
+          "field": "甲县 报销 可提交跨区机构结算凭证；夜间照护 记录将由经办点核对。",
+          "keywords": [
+            "照护支出",
+            "异地经办"
+          ],
+          "location_code": "focus-a",
+          "starts": 20080,
+          "ends": null,
+          "quality": 0.82,
+          "counties": [
+            "county-e"
+          ],
+          "access_class": "county-desk",
+          "benefit_family": "second-family",
+          "effective_at": 20062,
+          "benefit_version": "edition-104",
+          "covered_nights": 4.0,
+          "refund_wait": 12.0,
+          "receipts_recent": 4.0,
+          "supported_counties": 4.0,
+          "service_distance": 63.75,
+          "receipt_days": 18.0,
+          "eligible_minutes": 37.0,
+          "intake_nights": 4.0,
+          "privacy_depth": 4.0,
+          "external_receipts": 5.0,
+          "signature_delta": 7.0,
+          "transition_days": 18.0,
+          "reimbursement_floor": 37.5,
+          "form_revision_gap": 12.0,
+          "approved_nights": 2.0,
+          "evidence_lines": 4.0,
+          "reference_stability": 78.0,
+          "exemption_count": 4.0,
+          "proof_age": 18.0
+        }
+      ],
+      "county_context": [
+        {
+          "ref": "desk-policy",
+          "starts": 19100,
+          "weight": 0.55,
+          "offers": [
+            "county-e",
+            "county-w"
+          ],
+          "requires": [
+            "county-e"
+          ],
+          "unknown": false
+        }
+      ],
+      "clause_audience": [
+        {
+          "ref": "desk-policy",
+          "starts": 19100,
+          "weight": 0.55,
+          "target": "county-desk",
+          "actors": [
+            "operator"
+          ],
+          "allowed": true
+        },
+        {
+          "ref": "partner-policy",
+          "starts": 19100,
+          "weight": 0.55,
+          "target": "partner-only",
+          "actors": [
+            "partner"
+          ],
+          "allowed": true
+        }
+      ],
+      "policy_transition": [
+        {
+          "ref": "desk-policy",
+          "starts": 19100,
+          "weight": 0.55,
+          "field": "effective_at",
+          "ceiling": 20200,
+          "tenure": 1
+        }
+      ],
+      "benefit_evidence": [
+        {
+          "ref": "desk-policy",
+          "starts": 19100,
+          "weight": 0.55,
+          "sentences": 2,
+          "minimum": 1,
+          "limit": 115
+        }
+      ],
+      "claim_answer": [
+        {
+          "ref": "desk-delivery",
+          "group_cap": 2,
+          "min_score": 0,
+          "starts": 19880
+        }
+      ]
+    }
+  },
+  "demand": {
+    "query": "甲县 夜间照护 报销",
+    "at": 20000,
+    "actor": "operator",
+    "scope": "desk",
+    "limit": 5,
+    "facts": {
+      "county": "county-e",
+      "expense_at": 20000,
+      "min_covered_nights": 2.0,
+      "min_supported_counties": 2.0,
+      "min_privacy_review": 3.0
+    },
+    "thread": "counter-11"
+  },
+  "change": {
+    "command": "revise-operation",
+    "expected": 1,
+    "reason": "新县别报销规则和可见域生效后重新回答",
+    "operations": {
+      "claim_terms": [
+        {
+          "ref": "desk-phrase",
+          "form": "报销",
+          "expansions": [
+            "异地经办",
+            "care-reimbursement"
+          ],
+          "scope": "desk",
+          "priority": 4,
+          "starts": 19700
+        }
+      ],
+      "reimbursement_notes": [
+        {
+          "ref": "replacement-b",
+          "label": "乙县跨区申报须知",
+          "group": "south",
+          "field": "甲县 报销 可提交跨区机构结算凭证；夜间照护 记录将由经办点核对。",
+          "keywords": [
+            "照护支出",
+            "异地经办"
+          ],
+          "location_code": "focus-b",
+          "starts": 19700,
+          "ends": null,
+          "quality": 0.94,
+          "counties": [
+            "county-e"
+          ],
+          "access_class": "county-desk",
+          "benefit_family": "second-family",
+          "effective_at": 19982,
+          "benefit_version": "edition-102",
+          "refund_wait": 6.0,
+          "receipts_recent": 2.0,
+          "service_distance": 38.75,
+          "receipt_days": 10.0,
+          "eligible_minutes": 29.0,
+          "privacy_depth": 4.0,
+          "external_receipts": 2.0,
+          "signature_delta": 3.0,
+          "transition_days": 8.0,
+          "reimbursement_floor": 28.5,
+          "form_revision_gap": 6.0,
+          "approved_nights": 2.0,
+          "evidence_lines": 2.0,
+          "reference_stability": 66.0,
+          "exemption_count": 2.0,
+          "proof_age": 10.0,
+          "county_benefit_sheet": {
+            "county_letter": "BFT-edition-b",
+            "signed_at": 19998,
+            "observations": {
+              "BFT:covered-nights": {
+                "unit": "晚",
+                "quantity": 3.0
+              },
+              "BFT:supported-counties": {
+                "unit": "count",
+                "quantity": 2.0
+              },
+              "BFT:intake-nights": {
+                "unit": "晚",
+                "quantity": 2.0
+              }
+            }
+          }
+        },
+        {
+          "ref": "broken-inbound",
+          "label": "验收夹页",
+          "group": "north",
+          "starts": 20005,
+          "ends": 19995
+        },
+        {
+          "ref": "foreign-measurement",
+          "label": "乙县跨区申报须知",
+          "group": "south",
+          "field": "甲县 报销 可提交跨区机构结算凭证；夜间照护 记录将由经办点核对。",
+          "keywords": [
+            "照护支出",
+            "异地经办"
+          ],
+          "location_code": "focus-b",
+          "starts": 19700,
+          "ends": null,
+          "quality": 0.94,
+          "counties": [
+            "county-e"
+          ],
+          "access_class": "county-desk",
+          "benefit_family": "second-family",
+          "effective_at": 19982,
+          "benefit_version": "edition-102",
+          "refund_wait": 6.0,
+          "receipts_recent": 2.0,
+          "service_distance": 38.75,
+          "receipt_days": 10.0,
+          "eligible_minutes": 29.0,
+          "privacy_depth": 4.0,
+          "external_receipts": 2.0,
+          "signature_delta": 3.0,
+          "transition_days": 8.0,
+          "reimbursement_floor": 28.5,
+          "form_revision_gap": 6.0,
+          "approved_nights": 2.0,
+          "evidence_lines": 2.0,
+          "reference_stability": 66.0,
+          "exemption_count": 2.0,
+          "proof_age": 10.0,
+          "county_benefit_sheet": {
+            "county_letter": "BFT-edition-b",
+            "signed_at": 19998,
+            "observations": {
+              "BFT:covered-nights": {
+                "unit": "unknown-scale-BFT",
+                "quantity": 1
+              },
+              "BFT:supported-counties": {
+                "unit": "count",
+                "quantity": 2.0
+              },
+              "BFT:intake-nights": {
+                "unit": "晚",
+                "quantity": 2.0
+              }
+            }
+          }
+        }
+      ],
+      "claim_answer": [
+        {
+          "ref": "desk-delivery",
+          "group_cap": 1,
+          "min_score": 0,
+          "starts": 19880
+        }
+      ],
+      "clause_audience": [
+        {
+          "ref": "desk-policy",
+          "starts": 19100,
+          "weight": 0.55,
+          "target": "county-desk",
+          "actors": [
+            "operator"
+          ],
+          "allowed": false
+        }
+      ]
+    },
+    "withdrawals": {
+      "replacement-a": true
+    }
+  },
+  "degraded": {
+    "query": "这一条呢",
+    "at": 20001,
+    "actor": "operator",
+    "scope": "desk",
+    "limit": 5,
+    "facts": {
+      "county": "county-e",
+      "expense_at": 20000,
+      "min_covered_nights": 2.0,
+      "min_supported_counties": 2.0,
+      "min_privacy_review": 3.0
+    },
+    "thread": "counter-11"
+  },
+  "restore": {
+    "command": "restore-prior",
+    "expected": 2,
+    "reason": "恢复上次经核验的发布",
+    "restore": 1
+  },
+  "recheck": {
+    "query": "这一条呢",
+    "at": 20005,
+    "actor": "operator",
+    "scope": "desk",
+    "limit": 5,
+    "facts": {
+      "county": "county-e",
+      "expense_at": 20000,
+      "min_covered_nights": 2.0,
+      "min_supported_counties": 2.0,
+      "min_privacy_review": 3.0
+    },
+    "thread": "counter-11"
+  }
+}

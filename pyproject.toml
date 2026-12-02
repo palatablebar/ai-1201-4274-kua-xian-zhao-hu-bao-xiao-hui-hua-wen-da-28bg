@@ -1,0 +1,11 @@
+[project]
+name = "careclaimdocs"
+version = "0.1.0"
+description = "跨县照护报销会话问答"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"

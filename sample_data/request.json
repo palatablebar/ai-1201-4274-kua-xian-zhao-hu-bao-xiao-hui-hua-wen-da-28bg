@@ -1,0 +1,15 @@
+{
+  "query": "甲县 夜间照护 报销",
+  "at": 20000,
+  "actor": "operator",
+  "scope": "desk",
+  "limit": 5,
+  "facts": {
+    "county": "county-e",
+    "expense_at": 20000,
+    "min_covered_nights": 2.0,
+    "min_supported_counties": 2.0,
+    "min_privacy_review": 3.0
+  },
+  "thread": "counter-11"
+}
