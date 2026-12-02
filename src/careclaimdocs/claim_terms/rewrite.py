@@ -1,7 +1,10 @@
 from heapq import heappop, heappush
+from dataclasses import replace
 import re
 
 from ..schema import ContractError, active, number, phrase, terms, validate_request_filters
+from .thresholds import THRESHOLD_FIELDS, parse_thresholds, project_identity
+
 
 def resolve_glossary(rows, scope, at):
     applicable = [row for row in rows if active(row, at) and row.scope in ('global', scope)]
@@ -48,6 +51,7 @@ def rewrite(frame, rows):
     normalized = normalize(frame.demand)
     cleaned = carry_context(frame, normalized)
     cleaned = strip_facets(frame, cleaned)
+    resolve_thread_thresholds(frame, normalized)
     dictionary = resolve_glossary(rows, frame.demand.scope, frame.demand.at)
     expansions, triggered, cycles = resolve_terms(cleaned, dictionary, matcher)
     clue_tokens = (token for form in (cleaned, *expansions) for token in terms(form))
@@ -84,6 +88,56 @@ def carry_context(frame, cleaned):
         frame.reimbursement_trace['remember'] = previous_question['clue']
         return previous_question['clue']
     return cleaned
+
+
+def resolve_thread_thresholds(frame, normalized):
+    """合并本轮门槛与同线程已确认门槛。
+
+    - 自然语言门槛先按语境词定位字段，再读数值；没有语境词绝不猜测，避免
+      把同样按天计算的退款等待、票据时限等门槛认错。
+    - 同一待遇项目（项目身份一致）内，本轮只改一项门槛时，其余已确认门槛
+      继续参与检索筛选；本轮给出的同键门槛覆盖旧值。
+    - 改问另一项报销待遇（项目身份不同）时，原项目门槛全部失效，只保留
+      本轮显式给出的门槛。
+    """
+    spoken, spans = parse_thresholds(normalized)
+    for field, value in spoken.items():
+        if field in frame.demand.claim_facts and frame.demand.claim_facts[field] != value:
+            raise ContractError('conflicting_query_measurement', field)
+    if not frame.demand.thread:
+        if spoken:
+            frame.internal['thread_facts'] = spoken
+            frame.internal['project'] = project_identity(normalized)
+            frame.demand = replace(frame.demand, claim_facts=validate_request_filters(
+                frame.demand.claim_facts | spoken))
+            frame.reimbursement_trace['thresholds'] = {
+                'spoken': sorted(spoken), 'retained': [], 'project': list(frame.internal['project']),
+                'reset': False,
+            }
+            frame.reimbursement_trace['threshold_spans'] = list(spans)
+        return
+
+    memory = frame.previous_question or {}
+    prior_facts = {key: value for key, value in memory.get('facts', {}).items() if key in THRESHOLD_FIELDS}
+    identity = project_identity(normalized)
+    frame.internal['project'] = identity
+    same_project = bool(identity) and tuple(identity) == tuple(memory.get('project', ()))
+    retained = dict(prior_facts) if same_project else {}
+    if prior_facts and not same_project:
+        frame.reimbursement_trace['threshold_project_reset'] = sorted(prior_facts)
+    current = {key: value for key, value in frame.demand.claim_facts.items() if key in THRESHOLD_FIELDS}
+    # 历史门槛只作兜底；本轮自然语言与结构化 facts 里的同键门槛覆盖旧值。
+    merged = validate_request_filters(retained | current | spoken)
+    frame.internal['thread_facts'] = merged
+    frame.reimbursement_trace['thresholds'] = {
+        'spoken': sorted(set(spoken) | set(current)),
+        'retained': sorted(key for key in retained if key not in spoken and key not in current),
+        'project': list(identity), 'reset': bool(prior_facts) and not same_project,
+    }
+    frame.demand = replace(frame.demand, claim_facts=validate_request_filters(
+        frame.demand.claim_facts | merged))
+    if spans:
+        frame.reimbursement_trace['threshold_spans'] = list(spans)
 
 
 
@@ -154,7 +208,6 @@ def strip_facets(frame, normalized):
         if name in frame.demand.claim_facts and frame.demand.claim_facts[name] != inferred:
             raise ContractError('conflicting_query_measurement', name)
     if configured:
-        from dataclasses import replace
         effective = validate_request_filters(configured | frame.demand.claim_facts)
         frame.demand = replace(frame.demand, claim_facts=effective)
         frame.reimbursement_trace['quantities'] = configured

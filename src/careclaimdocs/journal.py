@@ -27,7 +27,8 @@ CREATE TABLE IF NOT EXISTS commands (command_id TEXT PRIMARY KEY, digest TEXT NO
 CREATE TABLE IF NOT EXISTS lookups (
     id INTEGER PRIMARY KEY, actor TEXT NOT NULL, revision INTEGER NOT NULL, thread TEXT,
     clue TEXT, scope TEXT NOT NULL, search_at INTEGER NOT NULL, count INTEGER NOT NULL,
-    experiment TEXT, arm TEXT, outcome_epoch TEXT);
+    experiment TEXT, arm TEXT, outcome_epoch TEXT,
+    facts TEXT NOT NULL DEFAULT '{}', project TEXT NOT NULL DEFAULT '[]');
 CREATE INDEX IF NOT EXISTS conversation_latest ON lookups(actor, thread, id DESC);
 
 
@@ -35,6 +36,12 @@ CREATE INDEX IF NOT EXISTS conversation_latest ON lookups(actor, thread, id DESC
 INSERT OR IGNORE INTO heads VALUES (1, 0);
 INSERT OR IGNORE INTO releases VALUES (0, 0, NULL, 'initial', 0);
 '''
+
+# 旧台账没有会话门槛列时补齐，保证进程重启后多轮门槛仍可继承。
+LOOKUP_MIGRATIONS = (
+    "ALTER TABLE lookups ADD COLUMN facts TEXT NOT NULL DEFAULT '{}'",
+    "ALTER TABLE lookups ADD COLUMN project TEXT NOT NULL DEFAULT '[]'",
+)
 
 
 class CountyRegister:
@@ -44,6 +51,15 @@ class CountyRegister:
         with closing(self.connect()) as db:
             db.execute('PRAGMA journal_mode=WAL')
             db.executescript(DDL)
+            self.migrate_lookups(db)
+
+    @staticmethod
+    def migrate_lookups(db):
+        existing = {column['name'] for column in db.execute('PRAGMA table_info(lookups)')}
+        for statement in LOOKUP_MIGRATIONS:
+            column = statement.split('ADD COLUMN ')[1].split(' ')[0]
+            if column not in existing:
+                db.execute(statement)
 
     def connect(self):
         db = sqlite3.connect(self.filename, timeout=6, isolation_level=None)
@@ -132,19 +148,24 @@ class CountyRegister:
     def remembered(db, demand):
         if not demand.thread:
             return {}
-        row = db.execute('''SELECT clue, scope, search_at FROM lookups
+        row = db.execute('''SELECT clue, scope, search_at, facts, project FROM lookups
                             WHERE actor=? AND thread=? AND scope=? AND search_at <= ?
                             ORDER BY search_at DESC, id DESC LIMIT 1''',
                          (demand.actor, demand.thread, demand.scope, demand.at)).fetchone()
-        return dict(row) if row else {}
-
-
+        if row is None:
+            return {}
+        memory = dict(row)
+        memory['facts'] = json.loads(memory['facts'] or '{}')
+        memory['project'] = json.loads(memory['project'] or '[]')
+        return memory
 
     @staticmethod
-    def record_lookup(db, demand, revision, clue, results, allocation):
+    def record_lookup(db, demand, revision, clue, results, allocation, carried_facts=None, project=()):
         experiment, arm, epoch = allocation or (None, None, None)
         cursor = db.execute('''INSERT INTO lookups(actor, revision, thread, clue, scope, search_at, count,
-                                                   experiment, arm, outcome_epoch) VALUES (?,?,?,?,?,?,?,?,?,?)''',
+                                                   experiment, arm, outcome_epoch, facts, project)
+                               VALUES (?,?,?,?,?,?,?,?,?,?,?,?)''',
                             (demand.actor, revision, demand.thread, clue if demand.thread else None, demand.scope,
-                             demand.at, results, experiment, arm, epoch))
+                             demand.at, results, experiment, arm, epoch,
+                             encode(carried_facts or {}), encode(list(project))))
         return cursor.lastrowid

@@ -61,13 +61,21 @@ def attach_bundle(frame):
     for field in requested:
         values = [item['criteria'][field] for item in frame.county_citations if field in item.get('criteria', {})]
         if not values:
+            # 生效门槛在任何达标条款里都拿不到原文出处，必须显式说明缺的是哪项。
             status['missing'].append(field)
             continue
         readings = [proof['observed'] for proof in values]
         status['applied'][field] = {'stage': values[0]['stage'], 'min': min(readings), 'max': max(readings),
-                                    'coverage': len(values), 'units': values[0]['units']}
+                                    'coverage': len(values), 'units': values[0]['units'],
+                                    'field': values[0]['field'], 'constraint': values[0]['constraint']}
     if requested:
         frame.reimbursement_trace['evidence'] = status
+        frame.reimbursement_trace['threshold_evidence'] = {
+            'requested': requested,
+            'sourced': sorted(set(requested) - set(status['missing'])),
+            'missing_source': list(status['missing']),
+            'complete': not status['missing'],
+        }
 
 
 def validate_proof(packet, frame):

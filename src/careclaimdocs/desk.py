@@ -122,8 +122,10 @@ class BenefitsDesk:
                     clause_audience.prepare(frame, source.get(clause_audience.STAGE, (0, '', []))[2])
                     frame.indexed = self.journal.find_refs(db, module.STAGE, profile, frame.benefit_terms)
                 module.evaluate(frame, rows)
-            exposure = self.journal.record_lookup(db, demand, revision, frame.reimbursement_trace.get('remember'),
-                                                  len(frame.county_citations), frame.reimbursement_trace.pop('allocation', None))
+            exposure = self.journal.record_lookup(
+                db, demand, revision, frame.reimbursement_trace.get('remember'),
+                len(frame.county_citations), frame.reimbursement_trace.pop('allocation', None),
+                frame.internal.get('thread_facts'), frame.internal.get('project', ()))
         for private_field in ('remember',):
             frame.reimbursement_trace.pop(private_field, None)
         return {'revision': revision, 'request': exposure, 'profiles': frame.policy_versions, 'result': frame.county_citations,
